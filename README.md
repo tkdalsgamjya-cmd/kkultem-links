@@ -26,14 +26,18 @@
 - `url`: 쿠팡 파트너스 간편링크(또는 제휴 링크). **비워 두면** 버튼이 `🔗 링크 준비 중` 비활성 상태로 표시됩니다. `http://`·`https://`로 시작하는 주소만 링크로 열립니다.
 - `video_url`: 영상 링크(인스타그램 릴스 등). 있으면 `▶ 영상 보기` 버튼이 표시됩니다.
 
-수정 후 커밋·푸시하면 GitHub Pages(`main` 브랜치 `/`)에 1~2분 안에 반영됩니다.
+수정 후 커밋·푸시하면 GitHub Pages에 1~2분 안에 반영됩니다.
+
+> **배포 브랜치 안내**: GitHub Pages는 `gh-pages` 브랜치 `/ (root)`에서 배포됩니다(2026-12-31, Pickle GitHub 연결 토큰에 Pages 설정 권한이 없어 `gh-pages` 푸시로 자동 활성화됨). 그래서 **항상 `main`과 `gh-pages` 두 브랜치에 함께 푸시**해야 합니다.
 
 ```bash
 cd /workspace/projects/kkultem-links
 git add items.json
 git commit -m "Add [002] 제품명"
-git push
+git push origin main main:gh-pages
 ```
+
+(원한다면 GitHub 저장소 Settings → Pages → Source를 `Deploy from a branch` → `main` `/ (root)`로 바꿔 `main` 하나만 써도 되게 만들 수 있습니다. 사용자 계정에서 설정 가능.)
 
 ## 페이지 특징
 
